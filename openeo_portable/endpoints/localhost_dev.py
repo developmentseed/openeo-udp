@@ -27,6 +27,7 @@ ENDPOINT_CONFIG = {
 
 # Canonical (lowercase STAC-style) -> native collection ids and band names.
 # Sentinel-2 bands carry an explicit resolution suffix (e.g. B04_10m).
+# fmt: off
 COLLECTIONS = {
     Collection.SENTINEL2_L2A: {
         "collection_id": "sentinel-2-l2a",
@@ -48,6 +49,7 @@ COLLECTIONS = {
         "bands": {"vh": "vh", "vv": "vv"},
     },
 }
+# fmt: on
 
 map_parameters = make_mapper(ENDPOINT_CONFIG, COLLECTIONS)
 

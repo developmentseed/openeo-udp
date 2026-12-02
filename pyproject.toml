@@ -101,6 +101,7 @@ extend-exclude = '''
 [tool.ruff]
 target-version = "py311"
 line-length = 88
+extend-exclude = ["*.ipynb"]  # pre-commit's ruff (v0.1.6) does not lint notebooks either
 select = [
     "E",  # pycodestyle errors
     "W",  # pycodestyle warnings

@@ -1,5 +1,4 @@
-"""Parameter definitions for burned forest ML classification.
-"""
+"""Parameter definitions for burned forest ML classification."""
 
 from openeo.api.process import Parameter
 

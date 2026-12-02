@@ -27,6 +27,7 @@ from algorithm_registration.populate_record import run as generate_record
 if TYPE_CHECKING:
     import matplotlib.figure
 
+
 # TODO: Ensure that algorithm_registration comes with the repository
 def _find_repo_root(start: Path) -> Path:
     for p in [start, *start.parents]:
@@ -98,8 +99,12 @@ def main():
         description="Register a UDP algorithm into algorithm_registration/."
     )
     parser.add_argument("notebook", type=Path, help="Path to the algorithm notebook")
-    parser.add_argument("--udp", type=Path, default=None, help="Path to the UDP process graph JSON")
-    parser.add_argument("--preview", type=Path, default=None, help="Path to the preview image (PNG)")
+    parser.add_argument(
+        "--udp", type=Path, default=None, help="Path to the UDP process graph JSON"
+    )
+    parser.add_argument(
+        "--preview", type=Path, default=None, help="Path to the preview image (PNG)"
+    )
     args = parser.parse_args()
 
     notebook_path = args.notebook.resolve()

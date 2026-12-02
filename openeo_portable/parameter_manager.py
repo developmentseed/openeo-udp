@@ -317,12 +317,8 @@ class ParameterManager:
         """
         canonical = self.get_parameter("bands", set_name).default
         native_param = current_params.get("bands")
-        native = (
-            native_param.default
-            if hasattr(native_param, "default")
-            else canonical
-        )
-        return dict(zip(canonical, native))
+        native = native_param.default if hasattr(native_param, "default") else canonical
+        return dict(zip(canonical, native, strict=True))
 
     def __str__(self) -> str:
         """String representation."""

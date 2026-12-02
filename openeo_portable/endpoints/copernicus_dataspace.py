@@ -32,6 +32,7 @@ ENDPOINT_CONFIG = {
 
 # Canonical (lowercase STAC-style) -> CDSE-native collection ids and band names.
 # CDSE serves Sentinel-2 with uppercase B-numbers and Sentinel-1 with VH/VV.
+# fmt: off
 COLLECTIONS = {
     # L2A has no B10 (cirrus): the band is dropped by atmospheric correction and
     # is not in CDSE's SENTINEL2_L2A band list, so it is left unmapped.
@@ -103,6 +104,7 @@ COLLECTIONS = {
         },
     },
 }
+# fmt: on
 
 map_parameters = make_mapper(ENDPOINT_CONFIG, COLLECTIONS)
 

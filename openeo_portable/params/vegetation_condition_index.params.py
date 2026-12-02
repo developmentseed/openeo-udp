@@ -47,7 +47,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for vegetated cropland near Dodge City, Kansas, United States",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": -100.41, "south": 37.91, "east": -100.01, "north": 38.06},
+                default={
+                    "west": -100.41,
+                    "south": 37.91,
+                    "east": -100.01,
+                    "north": 38.06,
+                },
             ),
             "time": Parameter(
                 "time",
@@ -84,7 +89,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for arable farmland on the Canterbury Plains, New Zealand",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 172.0, "south": -43.75, "east": 172.3, "north": -43.55},
+                default={
+                    "west": 172.0,
+                    "south": -43.75,
+                    "east": 172.3,
+                    "north": -43.55,
+                },
             ),
             "time": Parameter(
                 "time",

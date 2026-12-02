@@ -27,6 +27,7 @@ ENDPOINT_CONFIG = {
 
 # Canonical (lowercase STAC-style) -> DS-native collection ids and band names.
 # Sentinel-2 bands carry an explicit resolution suffix (e.g. B04_10m).
+# fmt: off
 COLLECTIONS = {
     Collection.SENTINEL2_L2A: {
         "collection_id": "sentinel-2-l2a",
@@ -87,6 +88,7 @@ COLLECTIONS = {
         "bands": {f"b{i:02d}": f"Oa{i:02d}_radianceData" for i in range(1, 22)},
     },
 }
+# fmt: on
 
 map_parameters = make_mapper(ENDPOINT_CONFIG, COLLECTIONS)
 

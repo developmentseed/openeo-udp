@@ -130,7 +130,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for a Natural Reserve in Rome, Italy",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 12.1485, "south": 41.786, "east": 12.2922, "north": 41.883},
+                default={
+                    "west": 12.1485,
+                    "south": 41.786,
+                    "east": 12.2922,
+                    "north": 41.883,
+                },
             ),
             "time": Parameter(
                 "time",
