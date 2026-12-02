@@ -79,7 +79,8 @@ param_manager.resolve(cube, current_params).download("preview.nc")
 | --- | --- |
 | `eopf_explorer` | EOPF Sentinel Zarr Samples Explorer |
 | `copernicus_dataspace` | Copernicus Data Space Ecosystem |
-| `ds_development` | Development Seed development instance |
+| `copernicus_federation` | Copernicus Data Space openEO federation |
+| `openeo_titiler` | Development Seed development instance |
 | `localhost_dev` | A local openEO backend for development |
 
 ```python

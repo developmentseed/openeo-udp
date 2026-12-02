@@ -33,13 +33,15 @@ ENDPOINT_CONFIG = {
 # Canonical (lowercase STAC-style) -> CDSE-native collection ids and band names.
 # CDSE serves Sentinel-2 with uppercase B-numbers and Sentinel-1 with VH/VV.
 COLLECTIONS = {
+    # L2A has no B10 (cirrus): the band is dropped by atmospheric correction and
+    # is not in CDSE's SENTINEL2_L2A band list, so it is left unmapped.
     Collection.SENTINEL2_L2A: {
         "collection_id": "SENTINEL2_L2A",
         "bands": {
             "b01": "B01", "b02": "B02", "b03": "B03", "b04": "B04",
             "b05": "B05", "b06": "B06", "b07": "B07", "b08": "B08",
-            "b8a": "B8A", "b09": "B09", "b10": "B10", "b11": "B11",
-            "b12": "B12", "scl": "SCL",
+            "b8a": "B8A", "b09": "B09", "b11": "B11", "b12": "B12",
+            "scl": "SCL",
             # Viewing-/sun-angle metadata bands (served under their original names).
             "viewzenithmean": "viewZenithMean",
             "viewazimuthmean": "viewAzimuthMean",
@@ -47,7 +49,7 @@ COLLECTIONS = {
             "sunazimuthangles": "sunAzimuthAngles",
         },
     },
-    # Top-of-atmosphere L1C: same uppercase band names as L2A, minus SCL.
+    # Top-of-atmosphere L1C: same uppercase band names as L2A, plus B10, minus SCL.
     Collection.SENTINEL2_L1C: {
         "collection_id": "SENTINEL2_L1C",
         "bands": {

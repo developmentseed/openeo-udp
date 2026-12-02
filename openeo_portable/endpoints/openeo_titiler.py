@@ -13,7 +13,7 @@ from openeo_portable.collections import Collection, make_mapper
 ENDPOINT_CONFIG = {
     "name": "Development Seed OpenEO Backend",
     "url": "https://openeo.ds.io/",
-    "auth_method": "oidc_authorization_code",
+    "auth_method": "oidc_device",
     "collection_id": "sentinel-2-l2a",
     "reflectance_scale": 1.0,
     "bands_dimension": "spectral",
@@ -99,7 +99,8 @@ def get_connection():
     """
     connection = openeo.connect(ENDPOINT_CONFIG["url"])
 
-    # Development Seed backend uses OIDC authentication
-    connection.authenticate_oidc_authorization_code()
+    # OIDC device code flow: prints a URL and code to approve in any browser, so it
+    # also works in remote/headless kernels where no local browser can be opened.
+    connection.authenticate_oidc_device()
 
     return connection

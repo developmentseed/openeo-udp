@@ -251,7 +251,8 @@ The system supports multiple OpenEO backends with automatic parameter mapping to
 | --- | --- | --- | --- | --- | --- |
 | **eopf_explorer** | `sentinel-2-l2a` | `reflectance\|{band}` | `1.0` | `bands` | `time` |
 | **copernicus_dataspace** | `SENTINEL2_L2A` | `{band}` | `10000.0` | `bands` | `t` |
-| **ds_development** | `sentinel-2-l2a` | `{band}` (+ resolution suffix) | `10000.0` | `bands` | `t` |
+| **copernicus_federation** | `SENTINEL2_L2A` | `{band}` | `10000.0` | `bands` | `t` |
+| **openeo_titiler** | `sentinel-2-l2a` | `{band}` (+ resolution suffix) | `1.0` | `spectral` | `t` |
 | **localhost_dev** | `sentinel-2-l2a` | `{band}` (+ resolution suffix) | `10000.0` | `bands` | `t` |
 
 ### Parameter Mapping
