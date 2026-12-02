@@ -154,7 +154,8 @@ class TestEndpointConfiguration:
         # Should have at least our three configured endpoints
         assert "eopf_explorer" in all_endpoints
         assert "copernicus_dataspace" in all_endpoints
-        assert "ds_development" in all_endpoints
+        assert "copernicus_federation" in all_endpoints
+        assert "openeo_titiler" in all_endpoints
 
         # Check structure of endpoint config
         for config in all_endpoints.values():
@@ -343,7 +344,55 @@ class TestParameterMapping:
             "B11",
         ]
 
-    def test_ds_development_mapping(self, temp_params_file):
+    def test_copernicus_federation_mapping(self, temp_params_file):
+        """Test parameter mapping for the CDSE openEO federation endpoint."""
+        param_manager = ParameterManager(temp_params_file)
+        param_manager.use_parameter_set("venice_lagoon")
+        raw_params = param_manager.get_parameter_set()
+
+        mapped = param_manager.apply_endpoint_mapping(
+            raw_params, "copernicus_federation"
+        )
+
+        assert mapped["collection"].default == "SENTINEL2_L2A"
+        assert mapped["bands"].default == [
+            "B02",
+            "B03",
+            "B04",
+            "B05",
+            "B08",
+            "B8A",
+            "B11",
+        ]
+        assert mapped["reflectance_scale"] == 10000.0
+        assert mapped["bands_dimension"] == "bands"
+        assert mapped["time_dimension"] == "t"
+
+    @pytest.mark.parametrize(
+        "endpoint", ["copernicus_dataspace", "copernicus_federation"]
+    )
+    def test_cdse_l2a_has_no_b10(self, temp_params_file, endpoint):
+        """L2A has no B10 on CDSE or the federation; L1C does."""
+        param_manager = ParameterManager(temp_params_file)
+        l2a = {
+            "collection": Parameter.string(
+                "collection", description="collection", default="sentinel-2-l2a"
+            ),
+            "bands": Parameter.array("bands", description="bands", default=["b10"]),
+        }
+        with pytest.raises(UnsupportedBandError):
+            param_manager.apply_endpoint_mapping(l2a, endpoint)
+
+        l1c = {
+            "collection": Parameter.string(
+                "collection", description="collection", default="sentinel-2-l1c"
+            ),
+            "bands": Parameter.array("bands", description="bands", default=["b10"]),
+        }
+        mapped = param_manager.apply_endpoint_mapping(l1c, endpoint)
+        assert mapped["bands"].default == ["B10"]
+
+    def test_openeo_titiler_mapping(self, temp_params_file):
         """Test parameter mapping for Development Seed endpoint."""
         param_manager = ParameterManager(temp_params_file)
         param_manager.use_parameter_set("venice_lagoon")
@@ -351,7 +400,7 @@ class TestParameterMapping:
 
         # Apply DS development mapping
         mapped_params = param_manager.apply_endpoint_mapping(
-            raw_params, "ds_development"
+            raw_params, "openeo_titiler"
         )
 
         # Check collection mapping
@@ -393,7 +442,7 @@ class TestParameterMapping:
             ),
             "bands": Parameter("bands", description="b", default=["b04"]),
         }
-        mapped = param_manager.apply_endpoint_mapping(params, "ds_development")
+        mapped = param_manager.apply_endpoint_mapping(params, "openeo_titiler")
         assert mapped["collection"].default == "sentinel-2-l2a"
         assert mapped["bands"].default == ["B04_10m"]
 
@@ -407,7 +456,7 @@ class TestParameterMapping:
             "bands": Parameter("bands", description="b", default=["vh", "vv"]),
         }
 
-        ds = param_manager.apply_endpoint_mapping(params, "ds_development")
+        ds = param_manager.apply_endpoint_mapping(params, "openeo_titiler")
         assert ds["collection"].default == "sentinel-1-grd"
         assert ds["bands"].default == ["vh", "vv"]
 
@@ -474,7 +523,7 @@ class TestParameterMapping:
         assert cdse["bands"].default == ["B02", "B04", "B08", "B11"]
 
         # L1C on the DS backend has no resolution suffix, unlike its L2A.
-        ds = param_manager.apply_endpoint_mapping(params, "ds_development")
+        ds = param_manager.apply_endpoint_mapping(params, "openeo_titiler")
         assert ds["collection"].default == "sentinel-2-l1c"
         assert ds["bands"].default == ["B02", "B04", "B08", "B11"]
 
@@ -490,7 +539,7 @@ class TestParameterMapping:
         with pytest.raises(UnsupportedBandError):
             param_manager.apply_endpoint_mapping(params, "copernicus_dataspace")
 
-    def test_sentinel3_ds_development_mapping(self, temp_params_file):
+    def test_sentinel3_openeo_titiler_mapping(self, temp_params_file):
         """The DS backend serves the raw ESA products, with view/grid suffixes."""
         param_manager = ParameterManager(temp_params_file)
 
@@ -501,7 +550,7 @@ class TestParameterMapping:
                 ),
                 "bands": Parameter("bands", description="b", default=["s8", "s1"]),
             },
-            "ds_development",
+            "openeo_titiler",
         )
         assert slstr["collection"].default == "sentinel-3-sl-1-rbt-ntc"
         # Thermal is nadir brightness temperature; reflective is nadir radiance.
@@ -516,7 +565,7 @@ class TestParameterMapping:
                     "bands", description="b", default=["b06", "b08", "b17"]
                 ),
             },
-            "ds_development",
+            "openeo_titiler",
         )
         assert olci["collection"].default == "sentinel-3-olci-1-efr-ntc"
         assert olci["bands"].default == [
@@ -558,7 +607,7 @@ class TestParameterMapping:
             ),
         }
         with pytest.raises(UnsupportedCollectionError):
-            param_manager.apply_endpoint_mapping(params, "ds_development")
+            param_manager.apply_endpoint_mapping(params, "openeo_titiler")
 
     def test_unsupported_band_raises(self, temp_params_file):
         """A band absent from the collection's band map raises."""
@@ -570,7 +619,7 @@ class TestParameterMapping:
             "bands": Parameter("bands", description="b", default=["b04", "b99"]),
         }
         with pytest.raises(UnsupportedBandError):
-            param_manager.apply_endpoint_mapping(params, "ds_development")
+            param_manager.apply_endpoint_mapping(params, "openeo_titiler")
 
     def test_band_name_map_resolves_canonical_to_native(self, temp_params_file):
         """band_name_map zips canonical bands to their endpoint-native names."""
@@ -578,7 +627,7 @@ class TestParameterMapping:
         param_manager.use_parameter_set("venice_lagoon")
         raw_params = param_manager.get_parameter_set()
 
-        mapped = param_manager.apply_endpoint_mapping(raw_params, "ds_development")
+        mapped = param_manager.apply_endpoint_mapping(raw_params, "openeo_titiler")
         bands = param_manager.band_name_map(mapped)
 
         assert bands["b04"] == "B04_10m"

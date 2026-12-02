@@ -45,6 +45,7 @@ class Collection(str, Enum):
 
 # Canonical band sets per collection (lowercase STAC-style). Used for
 # documentation and validation; endpoint band tables are keyed by these names.
+# fmt: off
 CANONICAL_BANDS: Dict[Collection, List[str]] = {
     Collection.SENTINEL2_L2A: [
         "b01", "b02", "b03", "b04", "b05", "b06", "b07",
@@ -85,6 +86,7 @@ CANONICAL_BANDS: Dict[Collection, List[str]] = {
         "datamask",
     ],
 }
+# fmt: on
 
 
 # Explicit, non-fuzzy aliases so pre-existing graphs that still carry the old

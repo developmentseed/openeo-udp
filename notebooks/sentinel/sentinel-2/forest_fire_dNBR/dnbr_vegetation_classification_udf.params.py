@@ -1,5 +1,4 @@
-"""Parameter definitions for dNBR fire area detection.
-"""
+"""Parameter definitions for dNBR fire area detection."""
 
 from openeo.api.process import Parameter
 
@@ -22,7 +21,7 @@ def get_parameters():
         - reflectance_scale: Scale factor to convert band values to 0-1 reflectance as Parameter object
           (10000.0 for integer-scaled L2A, 1.0 for endpoints that already return reflectance)
     """
-    ml_bands = ["B04", "B08", "B12"]  
+    ml_bands = ["B04", "B08", "B12"]
     fire_bands = ["B8A", "B12"]
     default_collection = "SENTINEL2_L2A"
     default_reflectance_scale = 10000.0
@@ -33,7 +32,12 @@ def get_parameters():
             "bounding_box": Parameter(
                 "bounding_box",
                 description="Spatial extent of the 2025 fire area in North Portugal",
-                default={"west": -7.987061, "south": 40.012891, "east": -7.434998, "north": 40.359103},
+                default={
+                    "west": -7.987061,
+                    "south": 40.012891,
+                    "east": -7.434998,
+                    "north": 40.359103,
+                },
             ),
             "time": Parameter(
                 "time",

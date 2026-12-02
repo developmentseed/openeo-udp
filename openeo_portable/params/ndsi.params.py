@@ -44,7 +44,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Haka Conservation Park, New Zealand",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 168.273, "south": -45.589, "east": 169.097, "north": -45.121},
+                default={
+                    "west": 168.273,
+                    "south": -45.589,
+                    "east": 169.097,
+                    "north": -45.121,
+                },
             ),
             "time": Parameter(
                 "time",

@@ -24,7 +24,7 @@ def get_parameters():
         - collection: Data collection identifier as Parameter object
         - cloud_cover: Maximum cloud cover percentage as Parameter object
     """
-    
+
     # Bands required for the fire boundary algorithm:
     # B11 (SWIR 1), B12 (SWIR 2)
     fire_boundary_bands = ["B11", "B12"]
@@ -36,7 +36,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Melbourne fire area",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 146.55, "south": -37.79, "east": 146.90, "north": -37.55},
+                default={
+                    "west": 146.55,
+                    "south": -37.79,
+                    "east": 146.90,
+                    "north": -37.55,
+                },
             ),
             "time": Parameter(
                 "time",

@@ -37,6 +37,7 @@ ENDPOINT_CONFIG = {
 # Explorer. The values below are placeholders and must be confirmed before
 # relying on S1 here.
 _S1_COLLECTION_ID = "sentinel-1-l1-grd"  # TODO: verify
+# fmt: off
 COLLECTIONS = {
     Collection.SENTINEL2_L2A: {
         "collection_id": "sentinel-2-l2a",
@@ -61,6 +62,7 @@ COLLECTIONS = {
         "bands": {"vh": "grd|vh", "vv": "grd|vv"},  # TODO: verify
     },
 }
+# fmt: on
 
 map_parameters = make_mapper(ENDPOINT_CONFIG, COLLECTIONS)
 

@@ -8,7 +8,8 @@ Each endpoint is configured in a separate Python file:
 
 - `eopf_explorer.py` - EOPF Explorer API configuration
 - `copernicus_dataspace.py` - Copernicus Data Space configuration
-- `ds_development.py` - Development Seed OpenEO Backend configuration
+- `copernicus_federation.py` - Copernicus Data Space openEO federation
+- `openeo_titiler.py` - Development Seed OpenEO Backend configuration
 - `localhost_dev.py` - Local TiTiler-openEO development backend
 
 ## Canonical collections and bands
@@ -64,7 +65,7 @@ from openeo_portable.collections import Collection, make_mapper
 ENDPOINT_CONFIG = {
     "name": "Your Backend Name",
     "url": "https://your-backend-url/",
-    "auth_method": "oidc",  # or "basic", "oidc_authorization_code"
+    "auth_method": "oidc",  # or "basic", "oidc_device", "oidc_authorization_code"
     "collection_id": "your-default-collection-id",
     # Backend-intrinsic attributes consumed by notebook UDPs
     "reflectance_scale": 10000.0,  # 1.0 if bands are already 0-1 reflectance

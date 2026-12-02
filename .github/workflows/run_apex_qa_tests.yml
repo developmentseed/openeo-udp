@@ -24,7 +24,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          # lava_visualization is excluded because it relies on the ds_development
+          # lava_visualization is excluded because it relies on the openeo_titiler
           # openEO backend to execute, which doesn't return 200
           EXCLUDED="lava_visualization"
 

@@ -44,7 +44,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Las Palmas de Gran Canaria, Spain",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": -15.91, "south": 27.73, "east": -15.29, "north": 28.22},
+                default={
+                    "west": -15.91,
+                    "south": 27.73,
+                    "east": -15.29,
+                    "north": 28.22,
+                },
             ),
             "time": Parameter(
                 "time",

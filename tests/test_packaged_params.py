@@ -37,7 +37,9 @@ def test_packaged_params_file_has_license_header(file_name):
     # The link is what shows the file is a conversion and needs this license.
     text = (resources.files("openeo_portable.params") / file_name).read_text()
     header = text.splitlines()[:5]
-    assert header[0] == "# License: CC-BY-SA-4.0", f"{file_name}: missing license header"
+    assert (
+        header[0] == "# License: CC-BY-SA-4.0"
+    ), f"{file_name}: missing license header"
     assert any(
         line.startswith("# Original evalscript: https://") for line in header
     ), f"{file_name}: header does not link the original evalscript"
@@ -102,7 +104,10 @@ def test_describe_source_packaged(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     manager = ParameterManager("urban_areas.params.py")
     assert manager.is_packaged
-    assert manager.describe_source() == "urban_areas.params.py (packaged with openeo-portable)"
+    assert (
+        manager.describe_source()
+        == "urban_areas.params.py (packaged with openeo-portable)"
+    )
 
 
 def test_describe_source_warns_when_local_overrides_packaged(tmp_path, monkeypatch):
@@ -125,4 +130,7 @@ def test_describe_source_local_only_has_no_warning(tmp_path, monkeypatch):
 def test_print_options_shows_parameter_file(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     ParameterManager("urban_areas.params.py").print_options("urban areas")
-    assert "Parameter file: urban_areas.params.py (packaged with openeo-portable)" in capsys.readouterr().out
+    assert (
+        "Parameter file: urban_areas.params.py (packaged with openeo-portable)"
+        in capsys.readouterr().out
+    )

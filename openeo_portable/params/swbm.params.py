@@ -62,7 +62,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Oroville Dam reservoir",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": -121.55, "south": 39.45, "east": -121.40, "north": 39.60},
+                default={
+                    "west": -121.55,
+                    "south": 39.45,
+                    "east": -121.40,
+                    "north": 39.60,
+                },
             ),
             "time": Parameter(
                 "time",
@@ -124,7 +129,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Poyang Lake",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 115.80, "south": 28.80, "east": 116.80, "north": 29.80},
+                default={
+                    "west": 115.80,
+                    "south": 28.80,
+                    "east": 116.80,
+                    "north": 29.80,
+                },
             ),
             "time": Parameter(
                 "time",

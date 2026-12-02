@@ -1,4 +1,4 @@
-from openeo.processes import array_element, array_create, sqrt
+from openeo.processes import array_create, array_element, sqrt
 from wildfire_viz_helper import calc_enhanced_natural_colors
 
 

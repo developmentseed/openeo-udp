@@ -40,7 +40,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent covering the Mauritius shore affected by the Wakashio oil spill",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 57.70, "south": -20.45, "east": 57.77, "north": -20.41},
+                default={
+                    "west": 57.70,
+                    "south": -20.45,
+                    "east": 57.77,
+                    "north": -20.41,
+                },
             ),
             "time_before": Parameter(
                 "time_before",

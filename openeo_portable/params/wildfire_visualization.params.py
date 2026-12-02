@@ -35,14 +35,7 @@ def get_parameters():
     # B11: SWIR
     # B12: SWIR
 
-    wildfire_bands = [
-        "b02",
-        "b03",
-        "b04",
-        "b08",
-        "b11",
-        "b12"
-    ]
+    wildfire_bands = ["b02", "b03", "b04", "b08", "b11", "b12"]
 
     parameter_sets = {
         "central_portugal": {

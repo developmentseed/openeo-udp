@@ -230,7 +230,7 @@ requiring interactive widgets:
 ```python
 connection, current_params = param_manager.quick_connect(
     param_set="use_case_1",
-    endpoint="ds_development",
+    endpoint="openeo_titiler",
 )
 ```
 

@@ -36,7 +36,12 @@ def get_parameters():
                 "bounding_box",
                 description="Spatial extent for Umag Town, Istria Coast, Croatia",
                 schema={"type": "object", "subtype": "bounding-box"},
-                default={"west": 13.4986, "south": 45.4166, "east": 13.5876, "north": 45.4558},
+                default={
+                    "west": 13.4986,
+                    "south": 45.4166,
+                    "east": 13.5876,
+                    "north": 45.4558,
+                },
             ),
             "time": Parameter(
                 "time",

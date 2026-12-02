@@ -1,4 +1,4 @@
-from openeo.processes import and_, array_element, array_create, constant, eq
+from openeo.processes import and_, array_create, array_element, constant, eq
 
 
 def not_(x):
